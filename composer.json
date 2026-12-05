@@ -25,13 +25,30 @@
     "preferred-install": "dist"
   },
   "require": {
-    "php": "^8.0",
-    "bayfrontmedia/bones": "^5.3",
-    "bayfrontmedia/php-cache": "^1.0"
+    "php": "^8.4",
+    "bayfrontmedia/bones": "dev-v6-dev as 6.0",
+    "bayfrontmedia/php-cache": "^1.0",
+    "bayfrontmedia/simple-pdo": "dev-v6-dev as 6.0"
   },
   "autoload": {
     "psr-4": {
       "Bayfront\\BonesService\\Cache\\": "src/"
     }
-  }
+  },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "/Users/john/Documents/dev/github/bayfrontmedia/bones",
+      "options": {
+        "symlink": true
+      }
+    },
+    {
+      "type": "path",
+      "url": "/Users/john/Documents/dev/github/bayfrontmedia/simple-pdo",
+      "options": {
+        "symlink": true
+      }
+    }
+  ]
 }
