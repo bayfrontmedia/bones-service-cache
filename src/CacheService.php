@@ -6,7 +6,6 @@ use Bayfront\Bones\Abstracts\Service;
 use Bayfront\Bones\Application\Services\Events\EventService;
 use Bayfront\Bones\Application\Services\Filters\FilterService;
 use Bayfront\BonesService\Cache\Exceptions\CacheDoesNotExistException;
-use Bayfront\BonesService\Cache\Exceptions\CacheServiceException;
 use Bayfront\BonesService\Cache\Exceptions\InvalidCacheKeyException;
 use Bayfront\Cache\Interfaces\CacheItemPoolInterface;
 use DateInterval;
