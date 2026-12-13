@@ -25,9 +25,9 @@
     "preferred-install": "dist"
   },
   "require": {
-    "php": "^8.0",
+    "php": "^8.2",
     "bayfrontmedia/bones": "^5.3",
-    "bayfrontmedia/php-cache": "^1.0"
+    "bayfrontmedia/php-cache": "^1.1"
   },
   "autoload": {
     "psr-4": {
