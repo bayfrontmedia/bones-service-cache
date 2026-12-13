@@ -8,5 +8,5 @@ The following [events](https://github.com/bayfrontmedia/bones/blob/master/docs/s
 representing the item is passed as a parameter.
 - `cache.item.saved`: Executes when an item has been saved to the cache. A [CacheItemInterface](https://github.com/bayfrontmedia/php-cache/blob/master/docs/interfaces/cacheiteminterface.md)
   representing the item is passed as a parameter.
-- `cache.item.deleted`: Executes when an item has been deleted from the cache. A [CacheItemInterface](https://github.com/bayfrontmedia/php-cache/blob/master/docs/interfaces/cacheiteminterface.md)
-  representing the item is passed as a parameter.
+- `cache.item.deleted`: Executes when an item has been deleted from the cache. The key of the deleted item
+  is passed as a parameter.

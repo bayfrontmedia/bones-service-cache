@@ -28,7 +28,7 @@ Does cache contain item?
 
 Get the value of the item from the cache.
 
-If existing, the `cache.hit` [event](events.md) is emitted.
+If existing, the `cache.item.hit` [event](events.md) is emitted.
 
 **Parameters:**
 
@@ -48,8 +48,9 @@ If existing, the `cache.hit` [event](events.md) is emitted.
 Save item to cache.
 
 The [CacheItemInterface](https://github.com/bayfrontmedia/php-cache/blob/master/docs/interfaces/cacheiteminterface.md) 
-is filtered by the `cache.item` [filter](filters.md) before being saved.
-On completion, the `cache.saved` [event](events.md) is emitted.
+is filtered by the `cache.item.save` [filter](filters.md) before being saved.
+If the filter does not return a `CacheItemInterface`, the item is not saved and `false` is returned.
+On success, the `cache.item.saved` [event](events.md) is emitted.
 
 **Parameters:**
 
@@ -69,7 +70,7 @@ On completion, the `cache.saved` [event](events.md) is emitted.
 
 Delete item from cache.
 
-On success, the `cache.deleted` [event](events.md) is emitted.
+On success, the `cache.item.deleted` [event](events.md) is emitted.
 
 **Parameters:**
 
@@ -79,9 +80,15 @@ On success, the `cache.deleted` [event](events.md) is emitted.
 
 - (bool)
 
+**Throws:**
+
+- `Bayfront\BonesService\Cache\Exceptions\InvalidCacheKeyException`
+
 ## deleteItemsWithPrefix
 
 Delete all items whose key begins with prefix.
+
+No [event](events.md) is emitted.
 
 **Parameters:**
 

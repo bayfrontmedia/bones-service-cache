@@ -6,10 +6,10 @@ use Bayfront\Bones\Abstracts\Service;
 use Bayfront\Bones\Application\Services\Events\EventService;
 use Bayfront\Bones\Application\Services\Filters\FilterService;
 use Bayfront\BonesService\Cache\Exceptions\CacheDoesNotExistException;
-use Bayfront\BonesService\Cache\Exceptions\CacheServiceException;
 use Bayfront\BonesService\Cache\Exceptions\InvalidCacheKeyException;
 use Bayfront\Cache\Interfaces\CacheItemPoolInterface;
 use DateInterval;
+use Psr\Cache\CacheItemInterface;
 use Psr\Cache\InvalidArgumentException;
 
 class CacheService extends Service
@@ -49,14 +49,14 @@ class CacheService extends Service
         try {
             return $this->cacheItemPool->hasItem($key);
         } catch (InvalidArgumentException) {
-            throw new InvalidCacheKeyException('Unable to read cache item: Invalid key (' . $key . ')');
+            throw new InvalidCacheKeyException('Unable to read cache item: Invalid key: (' . $key . ')');
         }
     }
 
     /**
      * Get the value of the item from the cache.
      *
-     * If existing, the cache.hit event is emitted.
+     * If existing, the cache.item.hit event is emitted.
      *
      * @param string $key
      * @return mixed
@@ -85,8 +85,9 @@ class CacheService extends Service
     /**
      * Save item to cache.
      *
-     * The CacheItemInterface is filtered by the cache.item filter before being saved.
-     * On completion, the cache.saved event is emitted.
+     * The CacheItemInterface is filtered by the cache.item.save filter before being saved.
+     * If the filter does not return a CacheItemInterface, the item is not saved and false is returned.
+     * On success, the cache.item.saved event is emitted.
      *
      * @param string $key
      * @param mixed $value
@@ -107,6 +108,10 @@ class CacheService extends Service
 
         $item = $this->filters->doFilter('cache.item.save', $item);
 
+        if (!$item instanceof CacheItemInterface) {
+            return false;
+        }
+
         $saved = $this->cacheItemPool->save($item);
 
         if ($saved === true) {
@@ -120,7 +125,7 @@ class CacheService extends Service
     /**
      * Delete item from cache.
      *
-     * On success, the cache.deleted event is emitted.
+     * On success, the cache.item.deleted event is emitted.
      *
      * @param string $key
      * @return bool
@@ -145,6 +150,8 @@ class CacheService extends Service
 
     /**
      * Delete all items whose key begins with prefix.
+     *
+     * No event is emitted.
      *
      * @param string $prefix
      * @param int $batch_size
